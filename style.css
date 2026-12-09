@@ -21,3 +21,8 @@ img{display:block;width:100%;height:auto;border-radius:.5rem}.article{max-width:
 figure{margin:2rem 0}figcaption{color:var(--muted);font-size:.95rem;margin:.7rem 0}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0}th,td{padding:.65rem .55rem;text-align:left;border-bottom:1px solid var(--edge)}
 @media(max-width:640px){.feature{grid-template-columns:1fr}header{flex-wrap:wrap}nav a{margin:0 1rem 0 0}}
+.orbit-demo{max-width:40rem;padding:1rem;border:1px solid var(--edge);border-radius:.5rem;background:#171625}
+.orbit-demo canvas{display:block;width:100%;height:auto}
+.orbit-demo label{display:flex;justify-content:space-between;gap:1rem}
+.orbit-demo output{font-variant-numeric:tabular-nums;color:var(--gold)}
+.orbit-demo input{width:100%;accent-color:var(--gold)}
