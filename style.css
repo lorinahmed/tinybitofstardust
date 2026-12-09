@@ -3,7 +3,16 @@
 a{color:var(--gold);text-underline-offset:.22em}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem max(5vw,1rem);border-bottom:1px solid var(--edge)}footer{border-bottom:0;border-top:1px solid var(--edge);color:var(--muted)}
 .brand{font:1.3rem Georgia,serif;color:var(--ink);text-decoration:none}nav a{margin-left:1rem;font-size:.9rem}
-.hero{padding:clamp(4.5rem,12vw,10rem) 5vw;background:radial-gradient(ellipse at 78% 42%,#4d3049 0,transparent 48%),radial-gradient(ellipse at 30% 100%,#262d53 0,transparent 60%),#151322;border-bottom:1px solid var(--edge)}
+.hero{
+  min-height:clamp(27rem,48vw,43rem);
+  padding:clamp(4.5rem,9vw,8rem) 5vw;
+  background:
+    linear-gradient(90deg,rgba(17,16,26,.62),rgba(17,16,26,.23) 70%),
+    linear-gradient(0deg,rgba(17,16,26,.55),transparent 48%),
+    #151322 url("assets/Stargazer Beneath the Milky Way.png") 50% 64% / cover no-repeat;
+  border-bottom:1px solid var(--edge);
+}
+@media(max-width:640px){.hero{background-position:center,center,28% bottom}}
 .wrap{max-width:70rem;margin:auto}.kicker{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(3rem,9vw,7.5rem);margin:.18em 0}h2{font-size:clamp(1.9rem,4.5vw,3.4rem);margin:.3em 0}
 p{max-width:67ch}.hero p:last-child{font-size:1.13rem;color:#ded5df}
