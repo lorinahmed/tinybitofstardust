@@ -1,15 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaia DR4 sharpens a pattern in white-dwarf binary orbits</title><link rel="stylesheet" href="../../style.css"></head>
+<title>How we tested a white-dwarf binary pattern with Gaia DR4</title><link rel="stylesheet" href="../../style.css"></head>
 <body><header><a class="brand" href="../../">✦ Tiny Bit of Stardust</a><nav aria-label="Primary"><a href="../../#articles">Articles</a></nav></header>
 <main class="article"><p class="kicker">Gaia Data Release 4</p>
-<h1>Gaia DR4 sharpens a pattern in white-dwarf binary orbits</h1>
+<h1>How we tested a white-dwarf binary pattern with Gaia DR4</h1>
 <p>Binary stars can trace nearly circular or elongated orbits. In a Gaia sample of candidate binaries with white-dwarf companions, the systems with shorter orbital periods tended to have rounder orbits. The pattern was already visible in Gaia DR3 and persisted with the more precise measurements in DR4.</p>
 <figure><img src="../../assets/period-eccentricity.png" width="1440" height="882" alt="Scatter plot of orbital period versus eccentricity. Binned medians rise around 200 days and gradually decline."><figcaption>One point per screened DR4 candidate. Lines show binned medians, and bars show the middle half of each bin. <a href="../../assets/period-eccentricity.png" download>Download PNG</a></figcaption></figure>
-<h2>The same systems, measured twice</h2>
-<p>To compare releases, I kept each system in its DR3 period bin and used comparable orbit fits. Eccentricity measures the shape of the orbit. Zero is circular.</p>
+<h2>What an orbit can tell us</h2>
+<p>When a star swells into a giant on its way to becoming a white dwarf, it can exchange matter with its companion. Tidal interactions can make the orbit rounder. Orbits that stay elongated give astronomers a way to test how those interactions played out. The original Gaia DR3 census discussed why some of these orbits are difficult to explain with simple mass-transfer models. <a href="https://doi.org/10.1093/mnras/stae773">Shahaf et al., white-dwarf census</a></p>
+<h2>How we tested the pattern</h2>
+<p>We started with 3,145 candidates from the corrected DR3 census. When the archive query queue was full, we tested a local crossmatch on a small pair of files, then streamed the full tables and kept only matching rows. We used Gaia’s crossmatch table because a source identifier can change between releases. In DR4, 3,029 candidates had an astrometric or combined orbit with usable reported uncertainties on period and eccentricity.</p>
+<p>In the DR4 plot, the shortest-period group looked rounder. The pattern survived cuts for tighter measurement uncertainties and a check using only astrometric orbits. We then went back to DR3. To compare the same systems fairly, we paired the same orbit-solution type across releases and kept each system in its DR3 period bin. Eccentricity measures how elongated the orbit is. Zero is circular.</p>
 <table><thead><tr><th scope="col">DR3 period</th><th scope="col">Systems</th><th scope="col">DR3 median eccentricity</th><th scope="col">DR4 median eccentricity</th></tr></thead><tbody><tr><td>Under 200 days</td><td>82</td><td>0.091</td><td>0.061</td></tr><tr><td>200 to under 600 days</td><td>1,061</td><td>0.130</td><td>0.111</td></tr></tbody></table>
-<p>The 200-day split was chosen after inspecting the plot. The releases share observations, and both Gaia’s ability to recover orbits and the original DR3 candidate selection could shape the pattern. A test on systems newly identified in DR4 would help distinguish an astrophysical effect from those selection effects.</p>
+<p>Across all 2,811 comparable fits, the median ratio of DR3 to DR4 eccentricity uncertainty was 1.72. The shorter-period group already looked rounder in DR3. DR4 lets us measure that pattern more precisely.</p>
+<h2>What a larger sample would add</h2>
+<p>We chose the 200-day split after looking at the plot, and the releases share observations. This comparison tests whether the pattern survives remeasurement. To learn whether it reflects how binaries evolve, we also need to understand which orbits Gaia can recover. Near one year, for example, orbital motion can be hard to separate from annual parallax. <a href="https://arxiv.org/abs/2505.14786">Yamaguchi et al., modeling Gaia’s selection</a></p>
+<p>First we would check whether the difference persists among candidates with similar brightness, distance, and orbital signal strength. Then we would define the comparison in advance and apply it to a new DR4-selected sample that excludes the original DR3 census. That would test whether the pattern generalizes beyond the systems that suggested it.</p>
 <p>Data credit ESA/Gaia/DPAC. <a href="https://zenodo.org/records/14799795">Corrected candidate census</a> · <a href="https://www.cosmos.esa.int/web/gaia/dr4">Gaia DR4 documentation</a></p>
 </main><footer><span>Tiny Bit of Stardust</span></footer></body></html>
