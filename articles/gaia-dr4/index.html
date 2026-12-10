@@ -31,7 +31,20 @@
 <h2>Could Gaia’s selection produce the pattern?</h2>
 <p>I chose the 200-day split after looking at the plot. Seeing a similar pattern in two releases that share observations shows that it survived remeasurement of many of the same systems. It leaves open whether shorter-period binaries in the underlying population have rounder orbits.</p>
 <p>Yamaguchi and colleagues simulated how Gaia DR3 detects and selects these binaries. Their model reproduced broad correlations in the catalog even though it treated the underlying orbital properties as independent. That gives me a specific follow-up question. If I put a population with no intrinsic period–eccentricity relationship through a model of DR4’s selection and measurement process, how often would I recover a gap like mine? <a href="https://arxiv.org/html/2609.35999v2#S6">Yamaguchi et al., comparison with the observed catalog</a></p>
-<p>I’ve fixed the period bins and matching rules for a second comparison in DR4, holding out possible matches to the original census. I’m testing the candidate selection on reference systems before looking at the new systems’ eccentricities. That comparison can test whether the pattern recurs outside the original census. A separate simulation of DR4’s selection would test whether the pattern needs a physical explanation.</p>
+<h2>What happened when I looked for new candidates?</h2>
+<p>I fixed the period bins and matching rules before drawing a fresh sample from DR4. I set aside possible counterparts to the original census and drew 512 systems in each period bin. I screened their orbits for a wobble too large to plausibly come from an ordinary single-star companion. Then I used Gaia’s spectra to check whether each system looked redder than expected after correcting for dust, which can help flag a hidden pair of ordinary stars.</p>
+<table>
+  <caption>What survived each step of the independent DR4 pilot</caption>
+  <thead><tr><th scope="col">Selection step</th><th scope="col">Under 200 days</th><th scope="col">200 to under 600 days</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Sampled Gaia orbits</th><td>512</td><td>512</td></tr>
+    <tr><th scope="row">Passed the wobble filter</th><td>32</td><td>42</td></tr>
+    <tr><th scope="row">Had usable dust estimates and spectra</th><td>15</td><td>25</td></tr>
+    <tr><th scope="row">Also passed the color filter</th><td>1</td><td>5</td></tr>
+  </tbody>
+</table>
+<p>Six systems survived as white-dwarf candidates. Among those six, I couldn’t form a single short–long pair under the matching rules, so I left their eccentricities unread. A larger northern sample could test whether the gap recurs outside the original census. I’d still need to model Gaia’s selection to tell whether a gap in the catalog reflects a difference in the underlying population.</p>
+<p>For now, I can say that the shorter-period systems in the original census still look rounder in DR4. The question that drew me to the data is still open. How much of that shape comes from the stars’ history, and how much comes from which orbits Gaia can measure?</p>
 <h2>Reproduce the analysis</h2>
 <p>I kept unique probable DR3-to-DR4 matches and excluded DR4 counterparts shared by multiple DR3 sources. The DR4 screen yielded one usable orbit per retained source, and the cross-release comparison required exactly one usable DR3 orbit of the same solution type. The scripts, catalog extracts, matching thresholds, and plotting instructions are available with the article. <a href="https://github.com/lorinahmed/tinybitofstardust/tree/main/articles/gaia-dr4/reproducibility">Code and data on GitHub</a></p>
 <p>Data credit ESA/Gaia/DPAC. <a href="https://zenodo.org/records/14799795">Corrected candidate census</a> · <a href="https://www.cosmos.esa.int/web/gaia/dr4">Gaia DR4 documentation</a></p>

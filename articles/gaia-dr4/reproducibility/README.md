@@ -26,6 +26,10 @@ python uncertainty_check.py
 - `full-neighbours.csv` and `full-orbits.csv` are the local DR4 catalog extracts for the corrected census. To regenerate them, download `table_I_20250126.fits` from the [corrected Shahaf census](https://zenodo.org/records/14799795), save it here as `sample.fits`, and run `prepare.py` followed by `full_match.py`. These two scripts additionally require Astropy, DuckDB, and curl. The bulk scan uses the bundled manifests and streams the relevant public catalog shards.
 - `dr3-orbits.csv` contains candidate rows from `gaiadr3.nss_two_body_orbit`. The fields used are source ID, NSS solution type, period, period error, eccentricity, and eccentricity error.
 - `dr4-controls.csv` contains DR4 matching covariates. See `controls.adql` for the archive join, using the DR4 IDs from `usable-orbits.csv` as the uploaded ID table.
-- `dr4-replication-protocol.txt` records the planned follow-up on a separate DR4-selected sample. The results above use the original DR3-selected cohort.
+## Independent DR4 feasibility pilot
+
+The matched comparison above uses the original DR3-selected cohort. The later pilot drew 512 DR4 orbits in each period bin, excluding possible counterparts of the original census. The [protocol and validation notes](dr4-replication-protocol.txt) describe the selection and the reference checks.
+
+[The pilot selection table](amrf-pilot-colour-validation.csv) contains the 74 systems that passed the astrometric filter. Group by `period_bin` (0 for under 200 days, 1 for 200 to under 600 days) and count `colour_status=pass` to reproduce the final counts of 1 and 5. None of those systems could be paired across the two bins under the article’s matching limits. The table contains no eccentricity measurements.
 
 Data credit ESA/Gaia/DPAC.

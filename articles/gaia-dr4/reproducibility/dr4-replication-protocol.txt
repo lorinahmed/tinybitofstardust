@@ -68,3 +68,80 @@ The validated reference inputs recovered 103/103 and 88/88. Neither
 the extinction-only nor the metallicity-only substitution reproduced
 the reference rejection rates. Retain the validated color model and
 leave new-source color classification pending a validated input route.
+
+Bayestar19 and direct Zhang catalog check
+Fetched fe_h, err_fe_h, and quality_flags from GAVO xpparams.main
+for all 448 DR3 reference IDs. Replacing the published metallicity inputs
+with the direct catalog values gave a byte-identical classification CSV.
+Queried Bayestar19 at DR3 sky coordinates and inverse DR4 orbital parallax
+for the 293 reference sources north of declination -30 degrees. Used the
+16th, 50th and 84th percentiles and A_V = 3.1 * 0.884 * E_Bayestar.
+With positive-width intervals, all 218 jointly scored systems kept their
+baseline labels. The nominal sensitivity run treating 50 zero-width map
+intervals as fixed A_V gave 264 jointly scored cases, all unchanged.
+Nominal agreement with the published pass label was 68/78 short and
+60/70 middle. Nominal agreement with the published fail label was
+66/66 short and 53/53 middle. The short-minus-middle pass recovery
+difference was +1.5 percentage points (95% interval -9.7 to +13.0).
+Only 142 northern sightlines had both a converged fit and reliable-distance
+flag. The nominal run includes flagged distances and is a sensitivity
+check. Southern coverage and the astrometric mass-ratio gate remain open.
+No new candidate eccentricities were used.
+
+Execution sequence for an eccentricity-blind northern pilot
+1. Check AMRF against the 448 positive non-class-I reference systems
+   (the pass/fail labels there refer to color). Check false promotion
+   against 72 secure class-I and 72 near-boundary controls per DR4 period
+   bin from Shahaf Paper I, verifying probable counterparts.
+2. Draw a reproducible pilot from the parent orbit pool, apply the
+   narrow color and AMRF filters, and count coverage and survivors by
+   period. Require a converged Bayestar19 sightline with reliable distance
+   and a unique probable DR3 match for Zhang parameters. The pilot is
+   restricted to this coverage and does not estimate all-sky prevalence.
+3. If coverage, classification recovery, and matched pair counts support
+   the comparison, freeze cohort IDs, retrieve eccentricity, and run the
+   pre-specified matching analysis. Report sensitivity to orbit type and
+   any residual imbalance. Treat a small or systematically selected cohort
+   as a feasibility result. A DR4 observation/selection simulation is a
+   separate test of an intrinsic period-eccentricity relationship.
+
+AMRF reference implementation
+Digitized the vector path of the solid lower-panel curve from Shahaf et al.
+Paper I Figure 4 (arXiv:2209.00828), applying the published axis scale.
+This is a reconstruction pending the original machine-readable lookup.
+Use 100,000 draws with independent catalog marginal errors for the DR4
+photocentre semimajor axis, orbital parallax and period, and asymmetric
+primary-mass errors from the 16th and 84th percentiles. This approximation
+does not reproduce the original DR3 orbit covariance propagation.
+Require one compatible mass row from an IsocLum origin and require its
+lower mass bound to be no greater than 1.2 solar masses. Compute AMRF as
+(a0/parallax) (period/365.25 days)^(-2/3) (M1/Msun)^(-1/3) and require
+P(class I) < 0.10. The short and middle DR4 bins recovered 103/110 and
+105/111 published color passes, and 96/109 and 88/107 color rejects
+among scored reference systems. Both color groups were originally
+non-class-I. Reject recovery here measures the AMRF gate separately
+from the color gate. No new-candidate eccentricities were retrieved.
+
+AMRF controls and pilot draw
+The DR3 control catalog was obtained from VizieR J/MNRAS/518/2991/table1.
+For each period bin, sampled 72 secure class-I controls (published P(I)
+>= 0.90) and 72 near the class boundary (0.12 <= P(I) <= 0.50), using
+seed 417. Among scorable controls, zero of 67 short and zero of 68
+middle secure controls changed label. Seven of 70 short and seven of
+71 middle near-boundary controls moved below P(I)=0.10. These are
+cross-release label changes, not independently confirmed contaminants.
+Before colors, the pilot drew 512 rows per bin using seed 601, excluding
+the census counterparts, reference systems and AMRF controls. The AMRF
+gate yielded 32 short and 42 middle systems. The pilot is a fixed sample
+for feasibility rather than an exhaustive candidate census.
+
+Northern pilot outcome
+All 40 dust-eligible systems (15 short and 25 middle) had a unique
+reciprocal probable DR3 counterpart, Zhang inputs, and an XP spectrum.
+The color filter yielded 1 short and 5 middle candidates. Five short
+and nine middle systems failed the color cut. Nine short and ten middle
+systems were outside the stellar model, and one middle system was
+outside the photometry calibration. The fixed matching rules supported
+zero pairs. The pilot therefore ends at feasibility without inspecting
+eccentricities. A larger draw in the northern footprint should measure
+color yield and potential pair counts before requesting eccentricity.
