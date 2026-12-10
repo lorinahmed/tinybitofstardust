@@ -1,0 +1,5 @@
+SELECT c.dr3_source_id, n.source_id, n.probable_match,
+       o.solution_type, o.period, o.period_error, o.eccentricity, o.eccentricity_error
+FROM TAP_UPLOAD.candidates AS c
+LEFT OUTER JOIN gaiadr4.dr3_neighbourhood AS n ON c.dr3_source_id = n.dr3_source_id
+LEFT OUTER JOIN gaiadr4.nss_two_body_orbit AS o ON n.source_id = o.source_id

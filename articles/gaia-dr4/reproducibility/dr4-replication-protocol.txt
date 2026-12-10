@@ -1,0 +1,70 @@
+Gaia DR4 white-dwarf binary replication | 2026-12-09
+Frozen endpoint and provisional sample route, before inspecting new eccentricities
+
+Question
+Among candidate main-sequence + white-dwarf binaries outside the corrected
+Shahaf DR3 census, is median DR4 eccentricity lower for P < 200 days than
+for 200 <= P < 600 days, after matching observable properties?
+
+Cohort
+Use Gaia DR4 nss_two_body_orbit, nss_masses, gaia_source and synthetic_photometry_gspc.
+Use Orbital and AstroSpectroSB1 fits only. Require one eligible fit per source,
+positive finite uncertainties on period and eccentricity, and parallax S/N >= 10.
+Use the published Shahaf astrometric mass-ratio and color-excess classification
+as the starting point, with the corrected 64% threshold. The visible primary
+must be compatible with a main-sequence star. An inferred dark companion alone
+does not establish that it is a white dwarf. Validate the implementation on the
+known DR3 census before applying it to the new cohort. Freeze any DR4-specific
+photometric calibration and classification rules without examining new
+eccentricities. If comparable classification cannot be validated, stop before
+the outcome analysis. Exclude all probable DR4 counterparts of the original
+3,145 candidates via dr3_neighbourhood. Hold out ambiguous counterpart matches.
+
+Analysis
+Build one-to-one matches without replacement, using identical orbit-solution
+type and maximum differences of 0.35 mag in G, 0.15 dex in log10 distance
+(1000/parallax in mas), and 0.20 dex in log10 orbit significance.
+Maximize the number of pairs, then minimize squared normalized distances.
+Report counts and covariate balance. The primary endpoint is median e in the
+200–600 day group minus median e below 200 days, with a 95% percentile interval
+from 4,000 paired bootstrap draws (seed 41). Use the same estimator under
+tighter calipers of 0.25 mag, 0.10 dex, and 0.15 dex as a sensitivity check.
+If the interval overlaps zero, report the estimate as inconclusive. A positive
+interval would support replication within the selected catalog sample.
+Report any substantial residual imbalance and assess period-dependent recovery
+before interpreting the result as a population effect or evidence for tides.
+
+Sources
+https://doi.org/10.1093/mnras/stae773
+https://zenodo.org/records/14799795
+https://arxiv.org/abs/2505.14786
+https://gea.esac.esa.int/archive/documentation/GDR4/
+
+Frozen color-excess gate for the DR4 run
+Use GaiaXPy DR4_JKC_Std B, V and I from the DR4 XP continuous mean spectra.
+Require each band to be inside its calibration range. Use orbital parallax
+with S/N >= 10, and the same 2 Gyr PARSEC YBCnewVega main-sequence grid
+(initial mass <= 1.17 solar masses), linear interpolation, and extinction
+coefficient as the 448-system validation. Draw 10,000 realizations using
+the validated uncertainty model. Use reference-compatible extinction and
+Zhang metallicities with the validated solar-metallicity fallback for
+quality_flags >= 8. Require at least 95%
+of realizations to fall inside the model and finite probabilities.
+Keep systems with P(red excess) < 0.64. Report missing spectra, missing
+stellar parameters, out-of-calibration photometry, and off-grid results
+separately by period. Keep unscored systems out of the primary cohort.
+Do not extrapolate the model, automatically pass an unscored system, or
+substitute a different extinction or metallicity scale without validating
+it blind on the reference set first.
+
+The archive orbit pool is a parent sample. Orbital quality, an independent
+DR4 non-class-I AMRF gate, and the color-excess gate must all be satisfied
+before calling a DR4 source a candidate for the primary comparison.
+
+Blind check of catalog atmosphere inputs
+Using DR4 GSP-Phot Johnson V extinction and [M/H] together recovered
+44/98 and 61/84 scored published rejects in the short and middle bins.
+The validated reference inputs recovered 103/103 and 88/88. Neither
+the extinction-only nor the metallicity-only substitution reproduced
+the reference rejection rates. Retain the validated color model and
+leave new-source color classification pending a validated input route.
