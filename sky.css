@@ -1,0 +1,72 @@
+:root{color-scheme:dark;--ink:#f7f0e3;--muted:#b9b4c3;--gold:#e8b882;--edge:#393445}
+*{box-sizing:border-box}body{margin:0;background:#11101a;color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+a{color:var(--gold);text-underline-offset:.22em}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem max(5vw,1rem);border-bottom:1px solid var(--edge)}footer{border-bottom:0;border-top:1px solid var(--edge);color:var(--muted)}
+.brand{font:1.3rem Georgia,serif;color:var(--ink);text-decoration:none}nav a{margin-left:1rem;font-size:.9rem}
+.wrap{max-width:70rem;margin:auto}.kicker{color:var(--gold);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(3rem,9vw,7.5rem);margin:.18em 0}h2{font-size:clamp(1.9rem,4.5vw,3.4rem);margin:.3em 0}
+p{max-width:67ch}.hero p:last-child{font-size:1.13rem;color:#ded5df}
+section,.article{padding:clamp(2rem,6vw,5rem) 5vw}.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,4vw,4rem);align-items:center}
+img{display:block;width:100%;height:auto;border-radius:.5rem}.article{max-width:67rem;margin:auto}.article h1{font-size:clamp(2.5rem,6vw,5.2rem)}
+figure{margin:2rem 0}figcaption{color:var(--muted);font-size:.95rem;margin:.7rem 0}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0}th,td{padding:.65rem .55rem;text-align:left;border-bottom:1px solid var(--edge)}
+@media(max-width:640px){.feature{grid-template-columns:1fr}header{flex-wrap:wrap}nav a{margin:0 1rem 0 0}}
+.orbit-demo{max-width:40rem;padding:1rem;border:1px solid var(--edge);border-radius:.5rem;background:#171625}
+.orbit-demo canvas{display:block;width:100%;height:auto}
+.orbit-demo label{display:flex;justify-content:space-between;gap:1rem}
+.orbit-demo output{font-variant-numeric:tabular-nums;color:var(--gold)}
+.orbit-demo input{width:100%;accent-color:var(--gold)}
+body{background:#080e1b}
+body:has(.hero) header{position:absolute;width:100%;z-index:2;border:0;background:linear-gradient(#020712aa,transparent)}
+nav{display:flex;align-items:center;gap:1rem}
+nav a{margin:0;color:var(--ink);text-decoration:none}
+a:hover{color:#ffd697;text-decoration:underline}
+#moon{width:24px;height:24px}
+.hero{position:relative;background:linear-gradient(90deg,#03081866,transparent 70%),url(assets/Stargazer%20Beneath%20the%20Milky%20Way.png) 70% bottom/cover;min-height:max(43vw,27rem);padding: max(8vw,6rem) 5vw 6rem}
+.hero .wrap{max-width:none;position:relative;z-index:1;text-shadow:0 2px 10px #000}
+.hero h1{font-size:clamp(4rem,7.4vw,10rem);font-style:italic;line-height:.96;margin:0 0 .16em}
+.hero p:last-child{max-width:27em;font-size:clamp(1rem,1.5vw,2rem);line-height:1.45;color:var(--ink);margin:0;text-wrap:balance}
+.hero i{position:absolute;width:2px;height:2px;background:white;border-radius:50%;box-shadow:0 0 5px #fff;animation:pulse 7s infinite}
+@keyframes pulse{0%,100%{opacity:.08}45%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.hero i{display:none}}
+#articles{max-width:100rem;padding-block:3vw}
+.feature img[src$=".webp"]{mask-image:radial-gradient(ellipse,#000 45%,transparent 73%)}
+.feature h2{font-size:clamp(2rem,3.2vw,3.6rem);text-wrap:balance}
+.feature p:not(.kicker){color:#c6c6d2}
+.feature div a{font:1.3rem Georgia,serif}
+@media(max-width:760px){
+.hero{background:linear-gradient(#070c18 34%,transparent 66%),url(assets/Stargazer%20Beneath%20the%20Milky%20Way.png) 88% bottom/auto 60% no-repeat;min-height:36rem;padding-top:6rem}
+.hero h1{font-size:min(14vw,4rem)}
+.hero p:last-child{max-width:21rem}
+.brand{font-size:1rem}
+header,nav{gap:.65rem}
+nav a{font-size:.82rem}
+#moon{width:18px;height:18px}
+.feature{grid-template-columns:1fr;gap:0}
+#articles{padding-block:2rem}
+}
+:root{--gold:#d2d1ce;--ink:#f4f2ec}
+body{background:#090a0d}
+.hero{
+ background:linear-gradient(0deg,#050507 0%,rgba(3,4,7,.82) 4%,transparent 22%),
+ linear-gradient(90deg,#05060c55,transparent 60%),
+ url("assets/Stargazer Beneath the Milky Way.png") center top/100% auto no-repeat;
+ min-height:45vw;padding:10vw 6vw 0
+}
+.hero h1{font-size:6vw;font-style:normal;letter-spacing:-.035em}
+.hero p:last-child{font-size:clamp(1rem,1.35vw,2rem);max-width:24em}
+.feature img[src$=".webp"]{filter:grayscale(1) brightness(.66);mix-blend-mode:screen}
+#moon{filter:grayscale(1)}
+#articles{padding-top:4vw}
+@media(max-width:900px){
+.hero{min-height:max(33rem,67vw);padding-top:6rem;background:
+ linear-gradient(0deg,#06070a 0%,#06070ac9 5%,transparent 20%,transparent 54%,#0a0b12 79%),
+ url("assets/Stargazer Beneath the Milky Way.png") 27% bottom/cover no-repeat,#0a0b12}
+.hero h1{font-size:clamp(3rem,8vw,4rem)}
+.hero p:last-child{max-width:20rem}
+}
+@media(max-width:560px){
+.hero{min-height:35rem;background-size:cover,165% auto;background-position:center,27% calc(100% + 4vw)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b12 calc(100% - 78vw),transparent calc(100% - 53vw))}
+.hero h1{font-size:13vw}
+}
