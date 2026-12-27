@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" font-family="system-ui,sans-serif" font-size="19" fill="#f7f0e3">
+<rect width="600" height="320" fill="#201e30"/>
+<text x="30" y="40" font-size="23">Larger photocentre orbit</text>
+<text x="30" y="84">Discovery</text><text text-anchor="end" x="570" y="84">232 / 271 · 85.6%</text><rect x="30" y="96" width="540" height="17" rx="4" fill="#454359"/><rect x="30" y="96" width="462.2878228782288" height="17" rx="4" fill="#e8b882"/>
+<text x="30" y="160">Held back</text><text text-anchor="end" x="570" y="160">228 / 286 · 79.7%</text><rect x="30" y="172" width="540" height="17" rx="4" fill="#454359"/><rect x="30" y="172" width="430.4895104895105" height="17" rx="4" fill="#e8b882"/>
+<text x="30" y="236">Separate sky</text><text text-anchor="end" x="570" y="236">393 / 460 · 85.4%</text><rect x="30" y="248" width="540" height="17" rx="4" fill="#454359"/><rect x="30" y="248" width="461.3478260869565" height="17" rx="4" fill="#e8b882"/>
+<path d="M300 61V275" stroke="white" stroke-dasharray="3 5"/><text x="300" y="299" text-anchor="middle">50%</text></svg>

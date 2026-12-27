@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Binary, Two Orbit Sizes | Tiny Bit of Stardust</title>
+<meta name="description" content="A Gaia DR4 puzzle in 1,017 binaries. Adjust the parallax scale and see what happens to an apparent difference between two estimates of orbit size.">
+<link rel="stylesheet" href="../../style.css">
+<style>.article figure{max-width:40rem}.orbit-demo p{margin:.5rem 0}progress{width:100%;accent-color:var(--gold)}button{background:none;border:1px solid var(--edge);color:var(--gold);font:inherit;padding:.3rem .7rem;border-radius:.5rem;cursor:pointer}button:hover{border-color:var(--gold)}</style></head>
+<body><header><a class="brand" href="../../">✦ Tiny Bit of Stardust</a><nav aria-label="Primary"><a href="../../#articles">Articles</a><a href="../../about/">About</a></nav></header>
+<main class="article"><p class="kicker">Astro Conjectures · Preliminary note 01 · 26 December 2026</p>
+<h1>One Binary, Two Orbit Sizes</h1>
+<p>In 393 of 460 binary systems on a separate patch of sky, the light seemed to travel in a larger orbit than the star we thought was producing most of it. The typical difference was just under 3%. Why did it so often point in the same direction?</p>
+<h2>Where the light comes from</h2>
+<p>Imagine two stars so close together that Gaia sees one point of light. As they orbit each other, Gaia tracks the center of their combined light, called the <em>photocentre</em>. If the companion contributes a smaller share of the light than of the mass, it usually pulls that point inward, closer to the center of mass.</p>
+<p>There’s another way to estimate the size of the brighter star’s orbit. Its spectral lines shift as it moves toward us and away from us. Given the period, shape and tilt of the orbit, those shifts tell us how far the star travels from side to side, provided we can isolate its light.</p>
+<p>We divided the size of the photocentre orbit by the size inferred from those velocities. Under the simple picture above, a ratio greater than one is surprising. The two estimates share parameters from the same Gaia fit, so a discrepancy could come from how those parameters were measured.</p>
+<h2>Would the pattern repeat?</h2>
+<p>We searched 50,000 Gaia DR4 binary solutions and found a pattern among systems with small velocity swings. We had set aside half the sample. When we applied the same cuts there, the pattern held. Then we fixed the test and retrieved another 48,000 systems from a different part of the sky.</p>
+<figure><img src="comparison.svg" width="600" height="320" alt="Above unity in 232 of 271 discovery systems, 228 of 286 held back and 393 of 460 in the separate sky sample."><figcaption>Only 1,017 systems passed the final cuts. The bars show how often the ratio exceeded one, not how large the difference was. The separate sky result was 85.4% (95% binomial interval 81.9–88.5%, assuming independent stars).</figcaption></figure>
+<h2>How much does distance matter?</h2>
+<p>Gaia sees an angle on the sky. To turn it into a physical orbit size, we need a distance. Gaia estimates distance from parallax, the apparent shift of a star against the background as we travel around the Sun. A larger parallax puts a star closer and makes the same angular orbit physically smaller.</p>
+<div class="orbit-demo" hidden id="demo">
+<label for="shift">Added parallax <output id="amount" for="shift"></output></label>
+<input id="shift" type="range" min="0" max="100" value="0" aria-label="Added parallax in microarcseconds">
+<progress id="bar" max="460" value="393" aria-label="Systems above one"></progress>
+<p id="result" aria-live="polite"></p>
+<button type="button" id="try">Try +52 μas</button> <button type="button" id="reset">Reset</button>
+</div>
+<script>
+const stats=[[393, 2.96], [393, 2.92], [389, 2.86], [387, 2.81], [385, 2.75], [384, 2.69], [383, 2.61], [381, 2.55], [381, 2.5], [381, 2.44], [380, 2.39], [377, 2.35], [374, 2.3], [374, 2.25], [373, 2.19], [371, 2.13], [370, 2.06], [369, 2.02], [368, 1.96], [366, 1.91], [364, 1.87], [359, 1.85], [357, 1.79], [353, 1.72], [352, 1.67], [350, 1.61], [348, 1.56], [346, 1.52], [344, 1.48], [342, 1.44], [339, 1.39], [335, 1.31], [331, 1.26], [329, 1.23], [326, 1.17], [325, 1.11], [322, 1.03], [316, 0.98], [312, 0.95], [308, 0.9], [305, 0.82], [303, 0.76], [300, 0.72], [297, 0.67], [292, 0.59], [284, 0.56], [281, 0.52], [277, 0.47], [272, 0.41], [268, 0.36], [262, 0.33], [255, 0.3], [249, 0.26], [246, 0.21], [241, 0.16], [237, 0.13], [235, 0.09], [233, 0.02], [228, -0.03], [222, -0.09], [218, -0.16], [211, -0.21], [206, -0.27], [203, -0.32], [199, -0.38], [196, -0.44], [192, -0.5], [188, -0.56], [184, -0.62], [178, -0.66], [175, -0.72], [173, -0.78], [169, -0.86], [164, -0.92], [161, -0.97], [156, -1.01], [154, -1.05], [151, -1.09], [148, -1.14], [146, -1.2], [140, -1.24], [138, -1.28], [135, -1.3], [132, -1.34], [130, -1.38], [125, -1.43], [120, -1.48], [119, -1.52], [116, -1.58], [114, -1.61], [111, -1.63], [108, -1.67], [106, -1.71], [103, -1.76], [100, -1.81], [98, -1.85], [95, -1.9], [92, -1.92], [91, -1.95], [86, -1.98], [83, -2.02]];
+const el=id=>document.getElementById(id);
+function show(value){
+ el('shift').value=value;
+ const [n,excess]=stats[value];
+ el('amount').textContent='+'+value+' μas';
+ el('bar').value=n;
+ el('result').textContent=n+' of 460 above one. Median ratio '+(1+excess/100).toFixed(4)+'.';
+}
+el('shift').oninput=e=>show(e.target.value);
+el('try').onclick=()=>show(52);
+el('reset').onclick=()=>show(0);
+show(0);
+el('demo').hidden=false;
+</script>
+<p>Keeping the same 460 systems, we tried adding 51.9 microarcseconds to every parallax. The median excess fell from <strong>2.96% to 0.26%</strong>. We chose that shift using the first sample after seeing a distance trend in the pooled data. It’s a sensitivity experiment. We have no independent evidence that Gaia needs this correction.</p>
+<p>Velocity measurements matter too. Spectral lines from the second star could blend with the first star’s lines, making the velocity swings look smaller. Increasing the velocity amplitude by just 0.15 km/s in the pooled sample leaves 50.7% above one.</p>
+<h2>Could our selection explain it?</h2>
+<p>We checked whether our cuts favored one ordering of the two orbit sizes. We exchanged the corresponding velocity amplitudes, held absolute errors fixed and kept systems that passed the cuts either way. Of those, 768 of 918 still showed the original excess. Our cut boundaries alone look unlikely to explain it. Gaia also filters systems before publishing them, and we can’t see the rejected fits in these data.</p>
+<h2>Two checks with other stars and spectra</h2>
+<p><strong>Distance.</strong> We found 24 possible wide companions with similar positions, motions and parallaxes. If these stars really travel together, they should be nearly the same distance away. Their median parallax difference from the binaries was just +1.4 microarcseconds. Using each neighbor’s distance instead moved the count above one from 15 to 14. That gives little support to a large offset unique to the binary fits in this small group. Nearby Gaia measurements can share errors, and we selected for approximate distance agreement.</p>
+<p><strong>Velocity.</strong> We found 23 provisional matches in the <a href="https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=B%2Fsb9">SB9 catalog of spectroscopic orbits</a> within 12 arcseconds and 3% in period. The external velocity amplitude was larger in 16 of 23 cases, with a median difference of +0.066 km/s across all 23. Substituting these amplitudes reduced the number of ratios above one from 16 to 9.</p>
+<p>That looks promising until you ask which stars had published spectra. Their median parallax was 17.1 milliarcseconds, compared with 2.06 for the full group. These much closer stars already show a smaller discrepancy. The velocity comparison is inconclusive (two-sided sign test p = 0.093), and we still need to verify the component identities.</p>
+<p>The most useful next observation would be spectra of the more distant systems taken at several orbital phases. If lines from two stars overlap, fitting both stars’ spectra together should recover a larger velocity swing preferentially where the discrepancy is largest. For now, we have a repeatable pattern in Gaia’s catalog and an open question about its origin.</p>
+<h2>Check the numbers</h2>
+<p>We used Gaia DR4 AstroSpectroSB1 solutions with periods of 50–1,500 days, parallax signal-to-noise above 10, zero processing flags, goodness of fit below 3 and primary radial velocity semi-amplitude above 4 and at most 7 km/s. We required a fractional uncertainty below 3% on the ratio, using first-order propagation without correlations. Neither sample was drawn to represent all binaries.</p>
+<p><a href="orbits.csv" download>Download the 1,017 measurements (CSV)</a>. Keep source IDs as text. For each sky row, multiply the ratio by parallax divided by the shifted parallax. The file uses milliarcseconds, so divide the slider value by 1,000 before adding it.</p>
+<p>Astro Conjectures uses AI agents to explore observations and independently check calculations. A second implementation recovered all 1,017 selections. The <a href="https://arxiv.org/abs/2612.02782">comparison of orbital scales</a> has precedent. Whether this particular pattern is new remains open.</p>
+<p>Data credit ESA/Gaia/DPAC · <a href="https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_combined/ssec_cu4nss_combined_quality.html">Gaia’s selection criteria</a> · <a href="https://arxiv.org/abs/2612.02792">Catalog validation</a></p>
+</main><footer><span>Tiny Bit of Stardust</span></footer></body></html>
