@@ -70,3 +70,13 @@ body{background:#090a0d}
 .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b12 calc(100% - 78vw),transparent calc(100% - 53vw))}
 .hero h1{font-size:13vw}
 }
+@font-face{font-family:Cormorant;src:url(assets/cormorantgaramond.ttf);font-style:italic;font-display:swap}
+.hero h1 em{font:italic 1.18em/.93 Cormorant,Georgia,serif;letter-spacing:-.02em;text-shadow:0 0 24px #e3eaff40}
+.hero{overflow:hidden}
+.hero:after{content:"";position:absolute;inset:80% 0 0;background:linear-gradient(transparent,#090a0d)}
+.hero i{animation-name:glimmer;box-shadow:0 0 4px 1px #fff,0 0 10px 3px #d6e3ff80}
+@keyframes glimmer{0%,100%,68%{opacity:.12;transform:scale(.5)}35%{opacity:1;transform:scale(1.25)}}
+.meteor{position:absolute;top:14%;left:84%;width:12vw;height:1px;opacity:0;background:linear-gradient(90deg,white,transparent);animation:trail 21s 3s infinite}
+@keyframes trail{0%{transform:rotate(-24deg);opacity:0}1%{opacity:.85}5%,100%{transform:rotate(-24deg) translateX(-33vw);opacity:0}}
+#moon{width:clamp(28px,3vw,40px);height:auto;filter:grayscale(.8) drop-shadow(0 0 9px #eef3ff55)}
+@media(prefers-reduced-motion:reduce){.meteor{display:none}}
