@@ -1,11 +1,9 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Binary, Two Orbit Sizes | Tiny Bit of Stardust</title>
-<meta name="description" content="A Gaia DR4 puzzle in 1,017 binaries. Adjust the parallax scale and see what happens to an apparent difference between two estimates of orbit size.">
-<link rel="stylesheet" href="../../style.css">
-<style>.article figure{max-width:40rem}.orbit-demo p{margin:.5rem 0}progress{width:100%;accent-color:var(--gold)}button{background:none;border:1px solid var(--edge);color:var(--gold);font:inherit;padding:.3rem .7rem;border-radius:.5rem;cursor:pointer}button:hover{border-color:var(--gold)}</style></head>
-<body><header><a class="brand" href="../../">✦ Tiny Bit of Stardust</a><nav aria-label="Primary"><a href="../../#articles">Articles</a><a href="../../about/">About</a></nav></header>
-<main class="article"><p class="kicker">Astro Conjectures · Preliminary note 01 · 26 December 2026</p>
+---
+title: "One Binary, Two Orbit Sizes | Tiny Bit of Stardust"
+description: "A Gaia DR4 puzzle in 1,017 binaries. Adjust the parallax scale and see what happens to an apparent difference between two estimates of orbit size."
+extra_css: ".article figure{max-width:40rem}.orbit-demo p{margin:.5rem 0}progress{width:100%;accent-color:var(--gold)}button{background:none;border:1px solid var(--edge);color:var(--gold);font:inherit;padding:.3rem .7rem;border-radius:.5rem;cursor:pointer}button:hover{border-color:var(--gold)}"
+---
+<p class="kicker">Astro Conjectures · Preliminary note 01 · 26 December 2026</p>
 <h1>One Binary, Two Orbit Sizes</h1>
 <p>In 393 of 460 binary systems on a separate patch of sky, the light seemed to travel in a larger orbit than the star we thought was producing most of it. The typical difference was just under 3%. Why did it so often point in the same direction?</p>
 <h2>Where the light comes from</h2>
@@ -54,4 +52,3 @@ el('demo').hidden=false;
 <p><a href="orbits.csv" download>Download the 1,017 measurements (CSV)</a>. Keep source IDs as text. For each sky row, multiply the ratio by parallax divided by the shifted parallax. The file uses milliarcseconds, so divide the slider value by 1,000 before adding it.</p>
 <p>Astro Conjectures uses AI agents to explore observations and independently check calculations. A second implementation recovered all 1,017 selections. The <a href="https://arxiv.org/abs/2612.02782">comparison of orbital scales</a> has precedent. Whether this particular pattern is new remains open.</p>
 <p>Data credit ESA/Gaia/DPAC · <a href="https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_combined/ssec_cu4nss_combined_quality.html">Gaia’s selection criteria</a> · <a href="https://arxiv.org/abs/2612.02792">Catalog validation</a></p>
-</main><footer><span>Tiny Bit of Stardust</span></footer></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+{% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+<link rel="stylesheet" href="/sky.css?v={{ site.github.build_revision }}">
+{% if page.extra_css %}<style>{{ page.extra_css }}</style>{% endif %}
+<script defer src="/night.js?v={{ site.github.build_revision }}"></script>
+</head>
+<body>
+<div class="firmament" aria-hidden="true"><div class="depth"></div><span class="comet"></span></div>
+<header>
+  <a class="brand" href="/">✦ Tiny Bit of Stardust</a>
+  <nav aria-label="Primary">
+    <a href="/#articles">Articles</a>
+    <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+    <canvas id="moon" width="80" height="80" role="img" aria-label="Moon"></canvas>
+  </nav>
+</header>
+{{ content }}
+<footer>
+  <span aria-hidden="true" class="divider">✦</span>
+  <p id="thought">Somewhere in the universe, a star is being born.</p>
+  <div class="controls" hidden>
+    <button id="pause" type="button">Pause</button>
+    <button id="next" type="button">Next line →</button>
+  </div>
+  <a class="signature" href="/">Tiny Bit of Stardust</a>
+</footer>
+</body>
+</html>

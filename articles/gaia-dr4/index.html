@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do Binary Stars Remember Their Past? An Investigation with Gaia DR4</title><link rel="stylesheet" href="../../style.css"></head>
-<body><header><a class="brand" href="../../">✦ Tiny Bit of Stardust</a><nav aria-label="Primary"><a href="../../#articles">Articles</a><a href="../../about/">About</a></nav></header>
-<main class="article"><p class="kicker">Gaia Data Release 4</p>
+---
+title: "Do Binary Stars Remember Their Past? An Investigation with Gaia DR4"
+---
+<p class="kicker">Gaia Data Release 4</p>
 <h1>Do Binary Stars Remember Their Past? An Investigation with Gaia DR4</h1>
 <p>When Gaia released its fourth data catalog on December 2, 2026, I wanted to see what I could learn about a star’s past from the orbit it traces today. I started with stars suspected of orbiting white dwarfs, the compact remnants of stars that once swelled into giants. Could the shape of those orbits tell me something about what happened when one star grew big enough to affect the other? <a href="https://www.esa.int/media/about-us/directorates/science/gaia/gaia-data-release-4-event">ESA’s release announcement</a></p>
 <p><strong>Orbital period</strong> is the time it takes to complete one orbit. <strong>Eccentricity</strong> describes its shape. An eccentricity of zero means a circle. Values closer to one mean a more elongated ellipse. I plotted both to see whether the shorter-period systems tended to have rounder orbits.</p>
@@ -48,4 +46,3 @@
 <h2>Reproduce the analysis</h2>
 <p>I kept unique probable DR3-to-DR4 matches and excluded DR4 counterparts shared by multiple DR3 sources. The DR4 screen yielded one usable orbit per retained source, and the cross-release comparison required exactly one usable DR3 orbit of the same solution type. The scripts, catalog extracts, matching thresholds, and plotting instructions are available with the article. <a href="https://github.com/lorinahmed/tinybitofstardust/tree/main/articles/gaia-dr4/reproducibility">Code and data on GitHub</a></p>
 <p>Data credit ESA/Gaia/DPAC. <a href="https://zenodo.org/records/14799795">Corrected candidate census</a> · <a href="https://www.cosmos.esa.int/web/gaia/dr4">Gaia DR4 documentation</a></p>
-</main><footer><span>Tiny Bit of Stardust</span></footer></body></html>
