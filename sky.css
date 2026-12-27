@@ -110,3 +110,23 @@ footer button:hover{text-decoration:underline;color:white}
 .signature{font:1rem Georgia,serif;color:#aeaebf;text-decoration:none;margin-top:1rem}
 @media(max-width:640px){#thought{min-height:3.75em}.firmament i{opacity:.36}}
 @media(prefers-reduced-motion:reduce){.firmament .bright,.comet{animation:none}}
+
+/* Keep the Milky Way above the horizon throughout the article. */
+body:has(main.article) .firmament::before{
+  content:"";position:absolute;inset:0;
+  background:url("/assets/Stargazer Beneath the Milky Way.png") 74% top / auto max(195vh,45vw) no-repeat;
+  filter:saturate(.58);opacity:.57;
+  mask-image:linear-gradient(165deg,#000 15%,#ffffff80 70%,#ffffff45);
+}
+body:has(main.article) .firmament i{opacity:.85;box-shadow:0 0 3px #e1eaff}
+body:has(main.article) .firmament .bright{box-shadow:0 0 5px 1px #e0eaff,0 0 11px #accfff}
+body:has(main.article) .firmament .bright:nth-child(3n){width:3px;height:3px}
+main.article{
+  background:linear-gradient(90deg,transparent,#07091491 12% 88%,transparent);
+  text-shadow:0 1px 4px #02030a;
+}
+.article :is(figure,table,.orbit-demo){background-color:#0b0e19f5;text-shadow:none}
+@media(max-width:760px){
+  body:has(main.article) .firmament::before{background-position:62% top;opacity:.47}
+  main.article{background:linear-gradient(90deg,transparent,#07091475 10% 90%,transparent)}
+}
