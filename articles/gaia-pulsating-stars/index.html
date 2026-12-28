@@ -1,0 +1,116 @@
+---
+title: "Why Does the Slower Pulse Look Stronger? | Tiny Bit of Stardust"
+description: "In 668 of 750 Gaia DR4 aRRd68 stars, the longer period gave the larger fitted amplitude. Explore the light curves and see why the weaker signal is still an open question."
+story: true
+---
+<article class="pulses">
+<p class="kicker">Ongoing investigation · Gaia DR4</p>
+<h1>Why Does the Slower Pulse Look Stronger?</h1>
+<p class="byline">Lorin Ahmed &nbsp;·&nbsp; <time datetime="2026-12-28">28 December 2026</time></p>
+<p class="lead">I had 750 stars labelled aRRd68 in Gaia’s fourth data release, two periods for each star and what seemed like a straightforward question. At which period did the light vary more?</p>
+<p>For this particular group of RR Lyrae stars, I expected the shorter one. In <strong>668 of the 750</strong>, the longer period gave me the larger fitted amplitude. That’s 89%.</p>
+<p>Had I read the columns backwards? By the time I’d checked the measurements against a second telescope, I had a more basic question. Could I even be sure there were two pulses to compare?</p>
+
+<figure>
+<div class="tag">Illustration · one pulsation</div>
+<canvas id="pulse" role="img" aria-label="Illustrative star and its light curve. The marker tracks brightness through one repeating cycle."></canvas>
+<div class="row"><button id="play" type="button">Play</button><label class="grow">Cycle position <input id="phase" type="range" min="0" max="1000" value="160" aria-label="Position in the cycle"></label></div>
+<figcaption>Follow the dot as the star brightens and fades. Size changes are exaggerated. The timing between size and brightness is schematic.</figcaption>
+</figure>
+
+<h2>What makes a star pulse?</h2>
+<p>RR Lyrae stars are old stars burning helium in their cores. Their outer layers can expand and contract over just a few hours. From here, even with a telescope, the star usually looks like a point. What we can measure is how the light from that point changes.</p>
+<p>Part of the answer lies in a layer where helium loses electrons. As that layer is squeezed, it can become harder for radiation to escape. Heat builds up, pressure rises and the layer expands. As it cools, radiation escapes more easily. Get the timing right and a little of the energy flowing out of the star goes into keeping the motion going.</p>
+<p>The time it takes to repeat is the <em>period</em>. How many repeats fit into a day is the <em>frequency</em>. A period of half a day means two cycles a day. The <em>amplitude</em> tells you how big the variation is.</p>
+<p>A star can vibrate in several patterns, or <em>modes</em>, at once. In one, the layers move in and out together. In another, called the first overtone, an inner region moves in the opposite direction to an outer one. From Earth we get all of that light mixed together.</p>
+<figure>
+<div class="tag">Illustration · two adjustable waves</div>
+<canvas id="mix" role="img" aria-label="Two sinusoidal brightness changes and their sum over two days"></canvas>
+<div class="keys"><span class="sun">A · solid</span><span class="ice">B · dashed</span><span>Combined · white</span></div>
+<div class="pairs">
+<fieldset><legend class="sun">Wave A</legend>
+<div class="parameter"><label for="pa">Period</label> <output for="pa"></output><input type="range" id="pa" min="4" max="18" step=".1" value="12"></div>
+<div class="parameter"><label for="aa">Amplitude</label> <output for="aa"></output><input type="range" id="aa" min="0" max="15" value="3"></div></fieldset>
+<fieldset><legend class="ice">Wave B</legend>
+<div class="parameter"><label for="pb">Period</label> <output for="pb"></output><input type="range" id="pb" min="4" max="18" step=".1" value="8.2"></div>
+<div class="parameter"><label for="ab">Amplitude</label> <output for="ab"></output><input type="range" id="ab" min="0" max="15" value="10"></div></fieldset></div>
+<div class="row"><button id="swap">Swap amplitudes</button><button id="reset">Reset waves</button></div>
+<figcaption>Try swapping the amplitudes without touching the periods. The same two rhythms produce quite different shapes. These are invented waves in relative light, with amplitude measured from the mean to the crest.</figcaption>
+</figure>
+
+<h2>Where 0.68 comes from</h2>
+<p>The waves above start at 8.2 and 12 hours. Divide 8.2 by 12 and you get about 0.68.</p>
+<p>In 2015, <a href="https://arxiv.org/abs/1504.05765">Netzel and colleagues</a> described RR Lyrae stars with a strong first overtone and a curious, much weaker signal. The weaker signal took <em>longer</em> to repeat. Divide the shorter period by the longer one and the result came out close to 0.686. That’s the origin of the name RR0.68. The nature of the extra signal is still an interesting question in its own right.</p>
+<p>I found a label for stars like these in the European Space Agency’s Gaia Data Release 4. In <a href="https://arxiv.org/abs/2612.03525">Clementini and colleagues’ 2026 paper</a>, section 2.2.8 describes the stronger, shorter pulsation. Table 1 gives the numerical cuts for the group. The longer period lies between 0.35 and 0.65 days and the ratio between 0.66 and 0.69.</p>
+<p>All 750 entries labelled <strong>aRRd68</strong> in Gaia pass those cuts. Here’s the detail I kept coming back to. I couldn’t see any requirement in that table for one amplitude to be larger than the other. What, exactly, does the label promise?</p>
+
+<h2>Going back to the light</h2>
+<p>Gaia’s two period columns are ordered by duration. Its strongest periodogram peak tells me which frequency scores highest in a particular search. Neither gives me two amplitudes. I retrieved <strong>49,551 individual Gaia observations</strong>. After quality checks I used 49,116 measurements in G, Gaia’s broad optical band, to fit the variations at both periods together.</p>
+<p>A real light curve often rises more steeply than it falls. I allowed for that shape by adding faster repeats, called harmonics, to the wave that stood out in the initial search. I gave the other period a simple sine wave. To compare like with like I measured the size of the basic wave at each period. That gave me the 668 stars I started with.</p>
+<figure>
+<div class="tag">Literature and observations · Gaia G</div>
+<p>In the published RR0.68 examples, the <strong class="ice">shorter period</strong> has the larger amplitude.</p>
+<div class="row"><button id="all" aria-pressed="true">All 750</button><button id="clean" aria-pressed="false">Stricter sample</button></div>
+<div id="bar" aria-hidden="true"><i></i></div>
+<p id="counts" aria-live="polite"></p>
+<figcaption id="basis">The colors show the fraction of stars on each side of the comparison. The literature describes an ordering, without predicting an exact fraction for this catalog.</figcaption>
+</figure>
+<p>Could I have given the stronger wave an unfair advantage? I repeated the fit giving both periods the same number of harmonics. With one, two and three terms per period, the longer one came out ahead in 667, 668 and 668 stars respectively. Individual stars could change sides. The overall pattern hardly moved.</p>
+
+<h2>Looking at the same stars from Chile</h2>
+<p>There’s a patch of sky around the Large Magellanic Cloud where I could ask the same question using a completely different instrument. The Optical Gravitational Lensing Experiment, or OGLE, has spent years measuring stars from the ground in Chile.</p>
+<p>I took all 214 Gaia entries in that field regardless of how OGLE classified them. I already knew some of those classifications from an earlier check. I found 210 secure matches by position. I fitted the same Gaia period pairs to OGLE’s independent measurements in a redder band of light, called I. The longer period came out ahead in 191 of the 210. For <strong>209 out of 210</strong>, the two surveys agreed on which period had the larger fitted amplitude.</p>
+<p>The plot uses millimagnitudes (mmag), each a thousandth of a magnitude. Pick any star to see the measurements behind its dot.</p>
+<figure id="explorer">
+<div class="tag">Observations · 210 matched stars</div>
+<p>Each dot is one star. To the right of zero, the longer period wins in Gaia. Above zero, it wins in OGLE.</p>
+<canvas id="scatter" role="img" aria-label="Amplitude differences in millimagnitudes. Most stars are in the upper right. Use the star menu below to inspect every point."></canvas>
+<small>Hover or tap a point, or choose a star below.</small>
+<div class="row"><label class="grow">OGLE identifier<select id="pick"></select></label><button id="odd">The exception</button></div>
+<div id="readout" aria-live="polite"></div>
+<canvas id="fold" role="img" aria-label="Individual Gaia observations folded at the period with larger fitted amplitude"></canvas>
+<figcaption>These are real Gaia G measurements after quality cuts. I’ve wrapped the observation times around one cycle of the larger fitted wave. Each dot is a visit. The magnitude scale runs upside down because smaller numbers mean brighter stars.</figcaption>
+</figure>
+<p>The one exception, OGLE-LMC-RRLYR-35159, failed my light-curve quality check. I wouldn’t read a change of pulsation into it.</p>
+<p>I found the agreement encouraging until I tried a simpler thought experiment. Suppose a star really has just one strong pulse. Give two people its correct period and a second, unrelated period to try. They’ll probably agree on which is stronger. What have they learned about the second one?</p>
+
+<h2>What’s left after taking away the main pulse?</h2>
+<p>I fitted and subtracted the stronger rhythm, then asked whether adding a wave at the other Gaia frequency improved the fit to the OGLE data. I also tried a narrow range around that frequency to allow for uncertainty. With hundreds of tests, noise alone gets plenty of chances to look interesting.</p>
+<p>No star cleared my threshold in the main test, which allowed measurements within a week to share noise. One star did clear it if I assumed shorter, day-long groups instead. That sensitivity to a choice I made is a good reason to hold off on a claim.</p>
+<p>Outside that field, I checked two more stars where a second signal stood out in two Gaia bands. For one, OGLE observations toward the Galactic bulge picked up the strong rhythm again. For the other, the evidence for a weak rhythm in NASA’s TESS images depended on how many pixels I counted around the star. Neither settled the question.</p>
+<h2>How I could fool myself</h2>
+<p>I’d picked out 25 of the matched stars because their weaker signals looked especially convincing in Gaia. I wanted to know how many OGLE should have picked up. There’s a trap in using the very same measurements to choose the stars and to predict how easy they’ll be to see.</p>
+<figure>
+<div class="tag">Simulation · selecting noisy measurements</div>
+<p>Imagine repeating the same amplitude measurement many times. The true value stays at 20 millimagnitudes. Only measurements above your cutoff get kept.</p>
+<canvas id="bias" role="img" aria-label="Histogram of simulated amplitude estimates, with the selected measurements highlighted"></canvas>
+<div class="parameter"><label for="noise">Noise, standard deviation</label> <output for="noise"></output><input type="range" id="noise" min="1" max="12" value="7"></div>
+<div class="parameter"><label for="cut">Keep above</label> <output for="cut"></output><input type="range" id="cut" min="0" max="45" value="24"></div>
+<p id="biasText" aria-live="polite"></p>
+<figcaption>A toy experiment with Gaussian noise on a signed wave coefficient. A negative value means the wave is upside down. The highlighted bars show what survives. Gaia uses a more complicated procedure.</figcaption>
+</figure>
+<p>Near the cutoff, a little extra noise in the right direction can get a star onto my list. The same amount in the opposite direction can keep it off. If I then trust the amplitudes on that list, I’m likely to expect too much from OGLE.</p>
+<p>I tested this with the actual observing times and leftover noise in the Gaia measurements. I added artificial signals at half the fitted weaker amplitude, then ran my selection again. Of 12,800 trials, 893 passed. Across all trials I overestimated the amplitude by about 2 millimagnitudes on average. Among the ones I kept, the average excess was <strong>17 millimagnitudes</strong>. That’s a bias in my own procedure. I can’t use it to measure the bias in Gaia’s.</p>
+<p>In a separate experiment I added artificial waves to the brightness measurements after subtracting the fitted waves. At half the fitted Gaia amplitude I’d expect to recover about 20 of the 25 signals with my targeted test. At a tenth, the expectation fell below one. In the actual OGLE data, none of the 25 passed. I don’t know which strength, if either, describes these stars.</p>
+<p>That matters because in 11 of the original RR0.68 examples the extra wave I measured was only about 1 to 7 millimagnitudes high. A real pulse that small could easily go missing in these observations.</p>
+<h2>What does the label tell us?</h2>
+<p>Perhaps the catalog groups candidates by their periods, leaving the amplitude comparison to the reader. A gap in the observations can make one rhythm resemble another. A slight mismatch in the shape I subtract can leave a repeat behind. And a genuine second pulsation could be faint, intermittent or harder to see in red light.</p>
+<p>I can put a number on how often the longer period gave the larger fitted wave. I can’t put a number on how many stars, if any, are misclassified. I have no evidence here that establishes a software fault or a new kind of star.</p>
+<p>I’ve asked the Gaia team how they check the second period and whether they require the shorter one to be stronger. I’ll update this article when I hear more. For now, the question I’m left with is the one I wish I’d asked first. <em>How many of these stars are really keeping two rhythms?</em></p>
+<details><summary>How I measured the signals</summary>
+<p>I used Gaia DR4’s <code>vari_rrlyrae</code> table and public epoch photometry. I compared first-harmonic semi-amplitudes from weighted joint fits. The initial G fit allowed up to five harmonics at the stronger periodogram frequency and one at the other. I used the same period pair for OGLE I, refining the primary locally. The surveys measured light independently but shared the period predictions.</p>
+<p>In a field of 8° radius centred at right ascension 80.9° and declination −69.75°, I required reciprocal nearest neighbours within 0.6 arcseconds and a second OGLE neighbour farther than 1 arcsecond. In I, 191 of 210 had a larger long-period fit. The 95% binomial interval is 86.2–94.5% under independent sampling. The field and the OGLE catalog have their own selection effects.</p>
+<p>For the weaker wave I compared nested fits at the prediction and over 13 frequencies within three formal errors. I randomized residual signs in seven-day groups and adjusted for 420 comparisons. The injections assume persistent sinusoids. The selection experiment held the frequencies fixed. Neither experiment reproduces Gaia’s full search.</p>
+</details>
+<details open><summary>Sources, data and research assistance</summary>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.03525">Clementini et al. (2026)</a>, Gaia DR4 RR Lyrae processing, §§2.2.1, 2.2.8, 3.3 and Table 1.</li>
+<li><a href="https://arxiv.org/abs/1504.05765">Netzel, Smolec &amp; Dziembowski (2015)</a>, discovery of the double-periodic group in OGLE IV.</li>
+<li><a href="https://arxiv.org/abs/1606.02727">Soszyński et al. (2016)</a>, Magellanic System RR Lyrae stars.</li>
+</ul>
+<p>This work uses data from ESA’s <a href="https://www.cosmos.esa.int/web/gaia">Gaia mission</a>, processed by the Gaia Data Processing and Analysis Consortium (DPAC), funded by national institutions participating in the Gaia Multilateral Agreement. I used the <a href="https://gaia.aip.de/">AIP Gaia archive</a>, the <a href="https://ogle.astrouw.edu.pl/ogle/ogle4/OCVS/lmc/rrlyr/">OGLE Collection of Variable Stars</a> and NASA’s <a href="https://science.nasa.gov/mission/tess/">TESS mission</a> via the MAST archive.</p>
+<p>I used AI agents to explore the catalogs, write and run analysis code, check the literature and review the results and this article. The interpretations and the decision to publish are mine.</p>
+</details>
+<p><a href="/articles/">More articles →</a></p>
+</article>
+<script src="pulse.js" defer></script>

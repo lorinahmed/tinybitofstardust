@@ -8,6 +8,24 @@
 <link rel="stylesheet" href="/sky.css?v={{ site.github.build_revision }}">
 {% if page.extra_css %}<style>{{ page.extra_css }}</style>{% endif %}
 <script defer src="/night.js?v={{ site.github.build_revision }}"></script>
+{% if page.story %}
+<link rel="stylesheet" href="pulse.css?v={{ site.github.build_revision }}">
+<link rel="canonical" href="https://tinybitofstardust.com{{ page.url }}">
+<meta name="author" content="Lorin Ahmed">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="https://tinybitofstardust.com{{ page.url }}">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="og:image" content="https://tinybitofstardust.com{{ page.url }}pulse.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A pulsating star and illustrative light curve">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title | escape }}">
+<meta name="twitter:description" content="{{ page.description | escape }}">
+<meta name="twitter:image" content="https://tinybitofstardust.com{{ page.url }}pulse.jpg">
+{% endif %}
 </head>
 <body>
 <div class="firmament" aria-hidden="true"><div class="depth"></div><span class="comet"></span></div>
